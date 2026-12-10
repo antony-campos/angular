@@ -2,7 +2,10 @@
 <hr />
 <section class="row">
   <div class="col-12 col-sm-6">
-    <app-dragonball-character-add/>
+    <!-- evento newCharacter se dispara, $event contiene el nuevo personaje que se agrega, $ es el valor del evento, y se pasa al metodo addCharacter del componente padre -->
+    <app-dragonball-character-add
+      (newCharacter)="addCharacter($event)">
+    </app-dragonball-character-add>
   </div>
 
   <div class="col-12 col-sm-6">

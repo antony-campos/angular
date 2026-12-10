@@ -8,6 +8,7 @@ interface Character {
 }
 
 @Component({
+  selector: 'dragonball-super',
   templateUrl: './dragonball-super.html',
   imports: [CharacterListComponent, DragonballCharacterAdd]
 
@@ -21,21 +22,9 @@ export class DragonballSuper {
         {id: 2, name: 'Vegeta', power: 8000},
     ]);
 
-    addCharacter(){
-        if(!this.name() || !this.power() || this.power() <= 0){
-            return;
-        }
-
-        const newCharacter: Character = {
-            id: this.characters().length + 1,
-            name: this.name(),
-            power: this.power()
-        };
-
-        this.characters.update(
-            list => [...list, newCharacter]
-        );
-        this.resetFields();  
+    // ahora el metodo addCharacter recibe un objeto de tipo Character que es emitido desde el componente hijo DragonballCharacterAdd
+    addCharacter(newCharacter: Character){
+        this.characters.update(list => [...list, newCharacter]);
     }
 
     resetFields(){
