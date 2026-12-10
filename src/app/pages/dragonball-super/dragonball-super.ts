@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { CharacterListComponent } from '../../components/dragonball/character-list/character-list';
-import { DragonballCharacterAdd } from '../../components/dragonball-character-add/dragonball-character-add';
+import { DragonballCharacterAdd } from '../../components/dragonball/character-add/dragonball-character-add';
 interface Character {
     id: number;
     name: string;
